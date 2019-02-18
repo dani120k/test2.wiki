@@ -1,0 +1,21 @@
+Запуск
+mvn spring-boot:run
+
+Curl запросы:
+1) Добавление нового пользователя
+
+  curl -H "Content-Type: application/json" -X POST -d '{"first_name":"fName", "second_name":"sName", "birthdate":"1998-11-24", "email":"email@gmail.com", "password":"password"}' http://localhost:8080/add 
+
+При удачном добавлении возвращает json, при неудачном выводит сообщение
+
+2) Поиск пользователя по почте
+
+  curl "localhost:8080/find?email=email@gmail.com"
+
+При удачном поиске возвращает json объекта, при неудачном выводит сообщение
+
+3) Удаление пользователя по почте
+
+  curl "localhost:8080/delete?email=email@gmail.com"
+
+Возвращает сообщение о результате операции
